@@ -13,7 +13,7 @@ on:
         type: boolean
 
 env:
-  _main_xcode: &main_xcode "27.1"
+  _main_xcode: &main_xcode "27.3"
   _main_machine: &main_machine "xcode-27"
 
 jobs:

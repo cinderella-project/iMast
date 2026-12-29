@@ -9,8 +9,8 @@ import shutil
 
 TEST_PRODUCT_PATH="./iMast_iOS.xctestproducts"
 
-IOS_DUO = "27.1"
-IOS_LATEST = "27.0"
+IOS_DUO = "27.3"
+IOS_LATEST = "27.3"
 IOS_26 = "26.5"
 IOS_17 = "17.5"
 IOS_16 = "16.0" # our minimum requirements
