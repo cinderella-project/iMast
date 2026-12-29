@@ -103,6 +103,7 @@
 "postDetail.quote.description.oldServer" = "Not supported on this server";
 "inquiryWithAnotherAccount.action" = "Inquire with another account";
 "customEmojis.title" = "Custom Emoji List";
+"lookupUrl" = "Lookup URL";
 
 "quote.state.pending" = "The original author has not yet approved the quote";
 "quote.state.deleted" = "The quoted post has been deleted";
