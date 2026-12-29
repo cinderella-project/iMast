@@ -43,7 +43,7 @@ private class ZeroHeightView<WrappedView: UIView>: UIView {
     }
 }
 
-class UserProfileFieldViewController: UIViewController, Instantiatable, Injectable, UITextViewDelegate {
+class UserProfileFieldViewController: UIViewController, Instantiatable, Injectable {
     typealias Input = (account: MastodonAccount, field: MastodonAccountField)
     typealias Environment = MastodonUserToken
     var input: Input
@@ -72,6 +72,8 @@ class UserProfileFieldViewController: UIViewController, Instantiatable, Injectab
     ))) ※ { v in
         v.wrappedView.tintColor = .systemGreen
     }
+    
+    private lazy var linkManager = TextViewLinkManager(viewController: self)
 
     required init(with input: Input, environment: MastodonUserToken) {
         self.input = input
@@ -117,7 +119,7 @@ class UserProfileFieldViewController: UIViewController, Instantiatable, Injectab
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        valueTextView.delegate = self
+        valueTextView.delegate = linkManager
         input(input)
     }
 
@@ -156,22 +158,6 @@ class UserProfileFieldViewController: UIViewController, Instantiatable, Injectab
             self.verifiedIcon.isHidden = true
             self.verifiedAtLabel.isHidden = true
         }
-    }
-
-    func textView(_ textView: UITextView, shouldInteractWith url: URL, in characterRange: NSRange, interaction: UITextItemInteraction) -> Bool {
-        switch interaction {
-        case .invokeDefaultAction:
-            let string = (textView.attributedText.string as NSString).substring(with: characterRange)
-            if string.hasPrefix("@") {
-                resolveUserProfile(userToken: environment, url: url)
-                return false
-            }
-            open(url: url, role: .links)
-            return false
-        case .presentActions:
-            return true
-        case .preview:
-            return false
-        }
+        linkManager.setLinksForUserProfile()
     }
 }

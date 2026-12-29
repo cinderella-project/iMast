@@ -48,6 +48,7 @@
 		CE3901E22855C36E00D4E5D8 /* WorkaroundForSubtitleSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3901E12855C36E00D4E5D8 /* WorkaroundForSubtitleSpacing.swift */; };
 		CE392E5C2C489BF50059BC60 /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = CE392E592C489BF10059BC60 /* Localizable.stringsdict */; };
 		CE392E622C489F480059BC60 /* MastodonPostDetailReactedUsersViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE392E612C489F480059BC60 /* MastodonPostDetailReactedUsersViewController.swift */; };
+		CE39851430E37E2100C4686A /* TextViewLinkManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE39851330E37E1B00C4686A /* TextViewLinkManager.swift */; };
 		CE39E5F12D4EF52C00B7105F /* iMastPackage in Frameworks */ = {isa = PBXBuildFile; productRef = CE39E5F02D4EF52C00B7105F /* iMastPackage */; };
 		CE3D751025C5E2DC00734140 /* Notification.Name+customNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE2D2AED210C5668003B92B8 /* Notification.Name+customNames.swift */; };
 		CE3DB68620FB07FE005CFD77 /* PushService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3DB68520FB07FE005CFD77 /* PushService.swift */; };
@@ -472,6 +473,7 @@
 		CE392E5F2C489C060059BC60 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ko; path = ko.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		CE392E602C489C0A0059BC60 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		CE392E612C489F480059BC60 /* MastodonPostDetailReactedUsersViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastodonPostDetailReactedUsersViewController.swift; sourceTree = "<group>"; };
+		CE39851330E37E1B00C4686A /* TextViewLinkManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextViewLinkManager.swift; sourceTree = "<group>"; };
 		CE3DB68520FB07FE005CFD77 /* PushService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushService.swift; sourceTree = "<group>"; };
 		CE3DFEDF1FEE4C51005A480D /* DefaultsKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultsKey.swift; sourceTree = "<group>"; };
 		CE43BE80237775F000133C86 /* iMastiOSCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = iMastiOSCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1497,6 +1499,7 @@
 				CE2D2AF1210C6B8D003B92B8 /* MastodonUserCell.swift */,
 				CEBE930F2256F38400943AB9 /* ListAdderTableViewController.swift */,
 				CE109713220631E5000A5101 /* EmojiListTableViewController.swift */,
+				CE39851330E37E1B00C4686A /* TextViewLinkManager.swift */,
 				CE54BC7320E033E20034B63E /* StableTableViewController.swift */,
 				CE84AB18209526C500A3C4D2 /* NSFWGuardView.swift */,
 				CE2D2AF3210C6D22003B92B8 /* FollowTableViewController.swift */,
@@ -2385,6 +2388,7 @@
 				CE392E622C489F480059BC60 /* MastodonPostDetailReactedUsersViewController.swift in Sources */,
 				CE750C4B301EF405006B9796 /* AnnouncementFromMastodonViewController.swift in Sources */,
 				CEA528D528527DE70095EB1F /* SettingsView.swift in Sources */,
+				CE39851430E37E2100C4686A /* TextViewLinkManager.swift in Sources */,
 				CEF6DCC122EF2C030008B64D /* MastodonPostDetailBoostedUserViewController.swift in Sources */,
 				CEC6BBFC2105B4AC003ECE10 /* LoginSafari.swift in Sources */,
 				CE2A8667237CF752005F4077 /* PostListTableViewController.swift in Sources */,

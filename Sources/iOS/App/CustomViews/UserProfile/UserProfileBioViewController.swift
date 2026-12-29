@@ -26,12 +26,14 @@ import iMastiOSCore
 import Ikemen
 import Mew
 
-class UserProfileBioViewController: UIViewController, Instantiatable, Injectable, UITextViewDelegate {
+class UserProfileBioViewController: UIViewController, Instantiatable, Injectable {
     typealias Input = MastodonAccount
     typealias Environment = MastodonUserToken
 
     internal let environment: Environment
     private var input: Input
+    
+    private lazy var linkManager = TextViewLinkManager(viewController: self)
     
     required init(with input: Input, environment: Environment) {
         self.input = input
@@ -58,7 +60,8 @@ class UserProfileBioViewController: UIViewController, Instantiatable, Injectable
             make.width.lessThanOrEqualTo(view.layoutMarginsGuide)
             make.verticalEdges.equalToSuperview()
         }
-        profileTextView.delegate = self
+        profileTextView.delegate = linkManager
+        linkManager.setLinksForUserProfile()
         self.input(input)
     }
     
@@ -72,23 +75,6 @@ class UserProfileBioViewController: UIViewController, Instantiatable, Injectable
             .foregroundColor: UIColor.label,
         ]) {
             self.profileTextView.attributedText = attrStr
-        }
-    }
-    
-    func textView(_ textView: UITextView, shouldInteractWith url: URL, in characterRange: NSRange, interaction: UITextItemInteraction) -> Bool {
-        switch interaction {
-        case .invokeDefaultAction:
-            let string = (textView.attributedText.string as NSString).substring(with: characterRange)
-            if string.hasPrefix("@") {
-                resolveUserProfile(userToken: environment, url: url)
-                return false
-            }
-            open(url: url, role: .links)
-            return false
-        case .preview:
-            return false
-        case .presentActions:
-            return true
         }
     }
 }

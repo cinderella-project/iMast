@@ -74,6 +74,7 @@ class MastodonPostDetailContentViewController: UIViewController, Instantiatable,
     
     var showCWContent = false
     var restrictTextViewHeight: NSLayoutConstraint!
+    private lazy var linkManager = TextViewLinkManager(viewController: self)
 
     required init(with input: Input, environment: Environment) {
         self.input = input
@@ -124,7 +125,7 @@ class MastodonPostDetailContentViewController: UIViewController, Instantiatable,
         
         updateCWToggleButton()
         cwToggleButton.addTarget(self, action: #selector(self.tapCWToggle), for: .touchUpInside)
-        textView.delegate = self
+        textView.delegate = linkManager
         restrictTextViewHeight = textView.heightAnchor.constraint(equalToConstant: 8)
         
         let stackView = ContainerView(arrangedSubviews: [
@@ -181,6 +182,7 @@ class MastodonPostDetailContentViewController: UIViewController, Instantiatable,
         
         attachedMediaListViewController.input(input)
         quotedPostViewController.input(input)
+        linkManager.setLinks(from: input)
     }
     
     func output(_ handler: ((Output) -> Void)?) {
@@ -219,43 +221,5 @@ class MastodonPostDetailContentViewController: UIViewController, Instantiatable,
         }
         let vc = UserProfileTopViewController.instantiate(post.account, environment: environment)
         self.navigationController?.pushViewController(vc, animated: true)
-    }
-}
-
-// TODO: リンクを開く処理をMastodonPostCellViewController側と共通化する
-extension MastodonPostDetailContentViewController: UITextViewDelegate {
-    func textView(_ textView: UITextView, shouldInteractWith url: URL, in characterRange: NSRange, interaction: UITextItemInteraction) -> Bool {
-        switch interaction {
-        case .invokeDefaultAction:
-            var urlString = url.absoluteString
-            let visibleString = (textView.attributedText.string as NSString).substring(with: characterRange)
-            if let post = input as? MastodonPost, let mention = post.mentions.first(where: { $0.url == urlString }) {
-                MastodonEndpoint.GetAccount(target: mention.id)
-                    .request(with: environment)
-                    .then { [weak self] user in
-                        guard let strongSelf = self else { return }
-                        let newVC = UserProfileTopViewController.instantiate(user, environment: strongSelf.environment)
-                        strongSelf.navigationController?.pushViewController(newVC, animated: true)
-                    }
-                return false
-            }
-            if let media = input.attachments.first(where: { $0.textUrl == urlString }) {
-                urlString = media.url
-            }
-            if visibleString.starts(with: "#") {
-                let tag = String(visibleString[visibleString.index(after: visibleString.startIndex)...])
-                let newVC = HashtagTimelineViewController(hashtag: tag, environment: environment)
-                self.navigationController?.pushViewController(newVC, animated: true)
-                return false
-            }
-            self.open(url: URL(string: urlString)!, role: .links)
-            return false
-        case .presentActions:
-            return true // TODO: メニュー項目に追加できないか検討
-        case .preview:
-            return false // TODO: 独自プレビュー実装できないか検討
-        @unknown default:
-            return true
-        }
     }
 }

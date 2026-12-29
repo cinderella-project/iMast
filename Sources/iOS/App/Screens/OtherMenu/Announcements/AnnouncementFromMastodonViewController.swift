@@ -36,6 +36,7 @@ class AnnouncementFromMastodonViewController: UIViewController, Instantiatable, 
     internal let environment: Environment
     
     private let contentView = AnnouncementFromMastodonView()
+    private lazy var linkManager = TextViewLinkManager(viewController: self)
     
     required init(with input: MastodonAnnouncement, environment: MastodonUserToken) {
         self.input = input
@@ -55,7 +56,7 @@ class AnnouncementFromMastodonViewController: UIViewController, Instantiatable, 
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        contentView.contentTextView.delegate = self
+        contentView.contentTextView.delegate = linkManager
         contentView.markAsReadButton.addTarget(self, action: #selector(markAsRead), for: .touchUpInside)
         input(self.input)
     }
@@ -93,6 +94,7 @@ class AnnouncementFromMastodonViewController: UIViewController, Instantiatable, 
         ])?.emojify(asyncLoadProgressHandler: { [weak contentView] in
             contentView?.contentTextView.setNeedsDisplay()
         }, emojifyProtocol: input)
+        linkManager.setLinks(from: input)
     }
     
     @objc func markAsRead() {
@@ -117,47 +119,6 @@ class AnnouncementFromMastodonViewController: UIViewController, Instantiatable, 
                     self.errorReport(error: error)
                 }
             }
-        }
-    }
-}
-
-extension AnnouncementFromMastodonViewController: UITextViewDelegate {
-    func textView(_ textView: UITextView, shouldInteractWith url: URL, in characterRange: NSRange, interaction: UITextItemInteraction) -> Bool {
-        switch interaction {
-        case .invokeDefaultAction:
-            if let mention = input.mentions.first(where: { $0.url == url }) {
-                MastodonEndpoint.GetAccount(target: mention.id)
-                    .request(with: environment)
-                    .then { [weak self] user in
-                        guard let strongSelf = self else { return }
-                        let newVC = UserProfileTopViewController.instantiate(user, environment: strongSelf.environment)
-                        strongSelf.navigationController?.pushViewController(newVC, animated: true)
-                    }
-                return false
-            }
-            if let status = input.statuses.first(where: { $0.url == url }) {
-                MastodonEndpoint.GetPost(postOrID: .id(status.id))
-                    .request(with: environment)
-                    .then { [weak self] post in
-                        guard let strongSelf = self else { return }
-                        let newVC = MastodonPostDetailViewController.instantiate(post, environment: strongSelf.environment)
-                        strongSelf.navigationController?.pushViewController(newVC, animated: true)
-                    }
-                return false
-            }
-            if let hashtag = input.tags.first(where: { $0.url == url }) {
-                let newVC = HashtagTimelineViewController(hashtag: hashtag.name, environment: environment)
-                self.navigationController?.pushViewController(newVC, animated: true)
-                return false
-            }
-            self.open(url: url, role: .links)
-            return false
-        case .presentActions:
-            return true // TODO: メニュー項目に追加できないか検討
-        case .preview:
-            return false // TODO: 独自プレビュー実装できないか検討
-        @unknown default:
-            return true
         }
     }
 }
