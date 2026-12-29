@@ -103,7 +103,7 @@
 "postDetail.quote.description.oldServer" = "이 서버에서는 지원되지 않습니다.";
 "inquiryWithAnotherAccount.action" = "다른 계정으로 조회";
 "customEmojis.title" = "커스텀 이모지 목록";
-"lookupUrl" = "URLを照会";
+"lookupUrl" = "URL 조회";
 
 "quote.state.pending" = "원본 게시자에 의해 인용이 아직 허용돼있지 않습니다";
 "quote.state.deleted" = "인용된 게시물이 삭제됐습니다";
