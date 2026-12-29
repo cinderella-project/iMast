@@ -144,4 +144,24 @@ class TextViewLinkManager: NSObject, UITextViewDelegate {
             return true
         }
     }
+    
+    @available(iOS 17.0, *)
+    func textView(_ textView: UITextView, menuConfigurationFor textItem: UITextItem, defaultMenu: UIMenu) -> UITextItem.MenuConfiguration? {
+        guard
+            case .link(let url) = textItem.content,
+            let scheme = url.scheme?.lowercased(),
+            scheme == "http" || scheme == "https",
+            let viewController,
+            let userToken = viewController.environment as? MastodonUserToken
+        else {
+            return .init(menu: defaultMenu)
+        }
+        
+        let lookupAction = UIAction(title: L10n.Localizable.lookupUrl, image: UIImage(systemName: "magnifyingglass")) { _ in
+            let vc = SearchViewController(with: url.absoluteString, environment: userToken)
+            viewController.navigationController?.pushViewController(vc, animated: true)
+        }
+        
+        return .init(menu: defaultMenu.replacingChildren(defaultMenu.children + [lookupAction]))
+    }
 }

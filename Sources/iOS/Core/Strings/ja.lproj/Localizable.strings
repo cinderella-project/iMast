@@ -103,6 +103,7 @@
 "postDetail.quote.description.oldServer" = "このサーバーではサポートされていません";
 "inquiryWithAnotherAccount.action" = "他のアカウントで照会";
 "customEmojis.title" = "カスタム絵文字一覧";
+"lookupUrl" = "URLを照会";
 
 "quote.state.pending" = "元投稿者によって引用がまだ許可されていません";
 "quote.state.deleted" = "引用されていた投稿は削除されました";

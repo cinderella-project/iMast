@@ -41,6 +41,8 @@ public enum L10n {
     public static let lists = L10n.tr("Localizable", "lists")
     /// ローカルタイムライン
     public static let localTimeline = L10n.tr("Localizable", "localTimeline")
+    /// URLを照会
+    public static let lookupUrl = L10n.tr("Localizable", "lookupUrl")
     /// 自分のプロフィール
     public static let myProfile = L10n.tr("Localizable", "myProfile")
     /// 作成されたリストがありません
